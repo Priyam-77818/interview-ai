@@ -59,13 +59,10 @@ export const getAllInterviewReports = async () => {
 
 
 /**
- * @description Service to generate resume pdf based on user self description, resume content and job description.
+ * @description Get resume HTML from backend (PDF is generated client-side).
  */
 export const generateResumePdf = async ({ interviewReportId }) => {
-    const response = await api.post(`/api/interview/resume/pdf/${interviewReportId}`, null, {
-        responseType: "blob"
-    })
-
+    const response = await api.post(`/api/interview/resume/pdf/${interviewReportId}`)
     return response.data
 }
 

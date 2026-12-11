@@ -65,13 +65,24 @@ export const useInterview = () => {
         setLoading(true)
         try {
             const response = await generateResumePdf({ interviewReportId })
-            const url = window.URL.createObjectURL(new Blob([response], { type: "application/pdf" }))
-            const link = document.createElement("a")
-            link.href = url
-            link.setAttribute("download", `resume_${interviewReportId}.pdf`)
-            document.body.appendChild(link)
-            link.click()
-            link.remove()
+            const html2pdf = (await import('html2pdf.js')).default
+
+            const container = document.createElement('div')
+            container.innerHTML = response.html
+            document.body.appendChild(container)
+
+            await html2pdf()
+                .set({
+                    margin: [10, 15],
+                    filename: `resume_${interviewReportId}.pdf`,
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2, useCORS: true },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                })
+                .from(container)
+                .save()
+
+            document.body.removeChild(container)
             toast('Resume downloaded!', 'success')
         } catch (error) {
             toast('Failed to generate resume PDF', 'error')
