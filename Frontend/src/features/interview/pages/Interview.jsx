@@ -226,7 +226,7 @@ const MockInterview = ({ questions, jobDescription, scoreInterviewAnswer }) => {
 /* ── Main component ── */
 const Interview = () => {
     const [activeTab, setActiveTab] = useState('technical')
-    const { report, loading, getResumePdf, scoreInterviewAnswer } = useInterview()
+    const { report, loading, pdfLoading, getResumePdf, scoreInterviewAnswer } = useInterview()
     const { interviewId } = useParams()
     const navigate = useNavigate()
     const [slowLoad, setSlowLoad] = useState(false)
@@ -269,9 +269,11 @@ const Interview = () => {
                     </svg>
                     <span>{report.title || 'Interview Plan'}</span>
                 </div>
-                <button className="ip__download" onClick={() => getResumePdf(interviewId)}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
-                    Download Resume
+                <button className="ip__download" onClick={() => getResumePdf(interviewId)} disabled={pdfLoading}>
+                    {pdfLoading
+                        ? <><span className="mock__spin" /> Generating...</>
+                        : <><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg> Download Resume</>
+                    }
                 </button>
             </header>
 
