@@ -1,10 +1,36 @@
-import React, { useState, useRef } from 'react'
+import React, { useState, useRef, useEffect } from 'react'
 import '../style/home.scss'
 import '../components/sections.scss'
 import DashboardPreview from '../components/DashboardPreview'
 import { useInterview } from '../hooks/useInterview.js'
 import { useAuth } from '../../auth/hooks/useAuth'
 import { useNavigate } from 'react-router'
+
+const LOADING_STEPS = [
+    'Reading your resume...',
+    'Analysing the job description...',
+    'Calculating your match score...',
+    'Finding skill gaps...',
+    'Generating technical questions...',
+    'Generating behavioural questions...',
+    'Building your prep roadmap...',
+    'Almost ready...',
+]
+
+const LoadingMessages = () => {
+    const [index, setIndex] = useState(0)
+    useEffect(() => {
+        const id = setInterval(() => {
+            setIndex(i => (i + 1 < LOADING_STEPS.length ? i + 1 : i))
+        }, 3500)
+        return () => clearInterval(id)
+    }, [])
+    return (
+        <p className="loading-screen__sub" key={index} style={{ animation: 'fadeIn .5s ease' }}>
+            {LOADING_STEPS[index]}
+        </p>
+    )
+}
 
 const REVIEWS = [
   { name:'Priya Sharma', role:'SDE @ Amazon', avatar:'P', color:'#7c3aed',
@@ -88,6 +114,7 @@ const Home = () => {
         <div className="loading-screen">
             <div className="spinner" />
             <p>Generating your interview plan...</p>
+            <LoadingMessages />
         </div>
     )
 
