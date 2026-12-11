@@ -20,6 +20,9 @@ const interviewRouter = require("./routes/interview.routes")
 app.use("/api/auth", authRouter)
 app.use("/api/interview", interviewRouter)
 
+/* keep-alive ping — prevents Render free tier from sleeping */
+app.get("/ping", (req, res) => res.json({ status: "ok" }))
+
 
 
 module.exports = app

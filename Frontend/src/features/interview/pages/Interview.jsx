@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import '../style/interview.scss'
 import { useInterview } from '../hooks/useInterview.js'
 import { useToast } from '../../../components/Toast'
@@ -229,11 +229,23 @@ const Interview = () => {
     const { report, loading, getResumePdf, scoreInterviewAnswer } = useInterview()
     const { interviewId } = useParams()
     const navigate = useNavigate()
+    const [slowLoad, setSlowLoad] = useState(false)
+
+    useEffect(() => {
+        if (!loading) { setSlowLoad(false); return }
+        const t = setTimeout(() => setSlowLoad(true), 5000)
+        return () => clearTimeout(t)
+    }, [loading])
 
     if (loading || !report) return (
         <div className="loading-screen">
             <div className="spinner" />
             <p>Loading your interview plan...</p>
+            {slowLoad && (
+                <p className="loading-screen__sub">
+                    The server is waking up from sleep — this usually takes 30–60 s on first load.
+                </p>
+            )}
         </div>
     )
 

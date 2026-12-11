@@ -7,6 +7,17 @@ const api = axios.create({
 
 
 /**
+ * @description Ping the backend to wake it up from Render free-tier sleep.
+ */
+export const pingBackend = async () => {
+    try {
+        await api.get("/ping")
+    } catch (_) {
+        // ignore — the goal is just to trigger a cold-start wake-up
+    }
+}
+
+/**
  * @description Service to generate interview report based on user self description, resume and job description.
  */
 export const generateInterviewReport = async ({ jobDescription, selfDescription, resumeFile }) => {
