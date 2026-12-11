@@ -70,9 +70,14 @@ export const useInterview = () => {
 
             const container = document.createElement('div')
             container.innerHTML = response.html
-            // Hide the container so it doesn't flash on screen
-            container.style.position = 'fixed'
-            container.style.left = '-9999px'
+            // Must be in the viewport for html2canvas to render — opacity:0 hides it visually
+            container.style.position = 'absolute'
+            container.style.top = '0'
+            container.style.left = '0'
+            container.style.width = '794px'   // A4 width in px at 96dpi
+            container.style.opacity = '0'
+            container.style.pointerEvents = 'none'
+            container.style.zIndex = '-1'
             document.body.appendChild(container)
 
             await html2pdf()
@@ -80,7 +85,7 @@ export const useInterview = () => {
                     margin: [10, 15],
                     filename: `resume_${interviewReportId}.pdf`,
                     image: { type: 'jpeg', quality: 0.98 },
-                    html2canvas: { scale: 2, useCORS: true },
+                    html2canvas: { scale: 2, useCORS: true, logging: false },
                     jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
                 })
                 .from(container)
